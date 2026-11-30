@@ -9,8 +9,8 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { PMREMGenerator } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { OBJECTS, PARTICLES, RENDER, WAVES, readThemeColors, type ThemeColors } from "./config";
-import { FloatingObjects, LAYOUT_DESKTOP, LAYOUT_MOBILE, LAYOUT_NEAR } from "./FloatingObjects";
+import { PARTICLES, RENDER, WAVES, readThemeColors, type ThemeColors } from "./config";
+import { FloatingObjects, LAYOUT_DESKTOP, LAYOUT_MOBILE } from "./FloatingObjects";
 import { Particles } from "./Particles";
 import { WaveShader } from "./WaveShader";
 
@@ -30,7 +30,8 @@ export default function HeroScene({ heroRef, mobile, animate, onReady }: Props) 
   const [degraded, setDegraded] = useState(false);
 
   const frameloop = !animate ? "demand" : running ? "always" : "never";
-  const quality = mobile ? "low" : "high";
+  // "low" skips the glass transmission pass (an extra full-scene render every frame).
+  const quality = "low";
   const light = mobile || degraded;
 
   return (
@@ -57,25 +58,8 @@ export default function HeroScene({ heroRef, mobile, animate, onReady }: Props) 
       </Canvas>
       </div>
 
-      {!mobile && !degraded && (
-        <div className="absolute inset-0" style={{ filter: `blur(${OBJECTS.nearBlurPx}px)` }} aria-hidden="true">
-          <Canvas
-            frameloop={frameloop}
-            dpr={0.75}
-            camera={CAMERA}
-            gl={{ alpha: true, antialias: false }}
-          >
-            <Studio colors={colors} />
-            <FloatingObjects
-              specs={LAYOUT_NEAR}
-              colors={colors}
-              quality="high"
-              animate={animate}
-              startDelay={0.2}
-            />
-          </Canvas>
-        </div>
-      )}
+      {/* The second, CSS-blurred "near" canvas was removed: a second WebGL context plus a full-screen
+          blur filter was the main cause of the stutter when the scene starts. */}
     </>
   );
 }

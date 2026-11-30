@@ -52,7 +52,7 @@ export const OBJECTS = {
 
 export const RENDER = {
   /** devicePixelRatio caps. */
-  dprDesktop: [1, 1.5] as [number, number],
+  dprDesktop: [1, 1.25] as [number, number],
   dprMobile: [1, 1.25] as [number, number],
   /** If the average frame time exceeds this (ms), quality steps down (DPR 1, fewer lines). */
   slowFrameMs: 24,
