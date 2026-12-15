@@ -506,15 +506,6 @@ export const ceo: TeamMember = {
 /** Add new team members here — the Meet the Team page is data-driven. */
 export const members: TeamMember[] = [
   {
-    slug: "oltele-lemek",
-    name: "Oltele Lemek",
-    role: "Director",
-    photo: { src: "/brand/team/oltele-lemek.jpg", alt: "Portrait of Oltele Lemek", position: "center 15%" },
-    summary:
-      "Over 17 years in senior financial management, investment and wealth advisory. Oltele has held senior roles at KCB Bank and SIB, and led Investment & Wealth Advisory at Moran Capital Management.",
-    tags: ["17+ years experience", "Investment & wealth advisory", "ICIFA licensed advisor"],
-  },
-  {
     slug: "gilbert-lekilabu",
     name: "Gilbert Lekilabu",
     role: "Director",
