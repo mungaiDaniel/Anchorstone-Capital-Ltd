@@ -16,6 +16,11 @@ import { Container } from "@/components/ui/Container";
 import { DiagonalDivider } from "@/components/ui/DiagonalDivider";
 import { Watermark } from "@/components/ui/Watermark";
 import { howItWorks, products } from "@/content/site";
+import { Reveal } from "@/components/motion/Reveal";
+import { RevealStagger, RevealStaggerItem } from "@/components/motion/Stagger";
+import { SplitHeading } from "@/components/motion/SplitHeading";
+import { ParallaxImage } from "@/components/motion/ParallaxImage";
+import { CountUp } from "@/components/motion/CountUp";
 
 // Style review page: not indexed and excluded from the sitemap.
 export const metadata: Metadata = { title: "UI kit", robots: { index: false, follow: false } };
@@ -34,6 +39,22 @@ export default function UiKitPage() {
     <>
       <PageHero eyebrow="Design system" title="UI kit" intro="Every shared component, for review." />
       <Container className="pb-20">
+        <Block name="Motion foundation: Reveal, RevealStagger, SplitHeading, ParallaxImage, CountUp">
+          <div className="h-[60vh]" aria-hidden="true" />
+          <SplitHeading text="Credit that moves you forward, one word at a time" className="max-w-2xl text-4xl" />
+          <Reveal className="mt-10 max-w-xl rounded-2xl bg-tint p-6">Reveal: fades in and slides up 24px when 20% visible, once.</Reveal>
+          <RevealStagger className="mt-10 grid gap-4 sm:grid-cols-3">
+            {["One", "Two", "Three"].map((t) => (
+              <RevealStaggerItem key={t} className="rounded-2xl bg-navy p-6 text-white">
+                Stagger {t}
+              </RevealStaggerItem>
+            ))}
+          </RevealStagger>
+          <ParallaxImage src="/brand/team/gilbert-lekilabu.jpg" alt="" sizes="(min-width: 1024px) 60vw, 100vw" className="mt-10 aspect-[16/9] rounded-3xl" />
+          <p className="mt-10 text-5xl font-semibold text-navy">
+            <CountUp value={51675780} prefix="KES " />
+          </p>
+        </Block>
         <Block name="Eyebrow + SectionHeading">
           <Eyebrow>Eyebrow label</Eyebrow>
           <SectionHeading eyebrow="Section" title="A section heading" description="With an optional intro paragraph." />

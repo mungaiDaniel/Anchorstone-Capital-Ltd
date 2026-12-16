@@ -6,6 +6,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { AuroraBackground } from "@/components/effects/AuroraBackground";
 import { NoiseOverlay } from "@/components/effects/NoiseOverlay";
 import { Watermark } from "@/components/ui/Watermark";
+import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { ApplyButton } from "@/components/modal/ApplyButton";
 import { SitePhoto } from "@/components/ui/SitePhoto";
@@ -41,9 +42,13 @@ export function CTABand({
           <Eyebrow tone="dark" className="justify-center">
             {eyebrow}
           </Eyebrow>
-          <h2 id="cta-title" className="mx-auto mt-4 max-w-2xl text-3xl !text-white sm:text-5xl">
-            {title}
-          </h2>
+          {typeof title === "string" ? (
+            <SplitHeading id="cta-title" text={title} className="mx-auto mt-4 max-w-2xl text-3xl !text-white sm:text-5xl" />
+          ) : (
+            <h2 id="cta-title" className="mx-auto mt-4 max-w-2xl text-3xl !text-white sm:text-5xl">
+              {title}
+            </h2>
+          )}
           {description && <p className="mx-auto mt-5 max-w-xl text-lg text-on-navy">{description}</p>}
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <ApplyButton variant="light" size="lg" arrow>

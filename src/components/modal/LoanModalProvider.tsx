@@ -3,8 +3,13 @@
 import { createContext, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { X } from "lucide-react";
-import { QuickApplyForm, type QuickApplyPreset } from "@/components/forms/QuickApplyForm";
-import { quickProductOptions } from "@/lib/forms/schemas";
+import dynamic from "next/dynamic";
+import type { QuickApplyPreset } from "@/components/forms/QuickApplyForm";
+import { products } from "@/content/site";
+import { lockScroll } from "@/lib/lenis";
+
+// The form (and the validation library behind it) only loads the first time the modal opens.
+const QuickApplyForm = dynamic(() => import("@/components/forms/QuickApplyForm").then((m) => m.QuickApplyForm), { ssr: false });
 
 type Ctx = { open: (preset?: QuickApplyPreset) => void; close: () => void; isOpen: boolean };
 const LoanModalContext = createContext<Ctx>({ open: () => {}, close: () => {}, isOpen: false });
@@ -20,7 +25,7 @@ function ApplyParamWatcher({ open }: { open: (p?: QuickApplyPreset) => void }) {
   const apply = params.get("apply");
   useEffect(() => {
     if (apply === null) return;
-    const product = quickProductOptions.some((o) => o.value === apply) ? apply : undefined;
+    const product = products.some((p) => p.slug === apply) ? apply : undefined;
     open({ product });
     const next = new URLSearchParams(params.toString());
     next.delete("apply");
@@ -50,8 +55,10 @@ export function LoanModalProvider({ children }: { children: ReactNode }) {
     if (isOpen && !d.open) d.showModal();
     if (!isOpen && d.open) d.close();
     document.body.style.overflow = isOpen ? "hidden" : "";
+    const unlock = isOpen ? lockScroll() : undefined;
     return () => {
       document.body.style.overflow = "";
+      unlock?.();
     };
   }, [isOpen]);
 
@@ -83,7 +90,7 @@ export function LoanModalProvider({ children }: { children: ReactNode }) {
         onClick={(e) => {
           if (e.target === e.currentTarget) close();
         }}
-        className="m-auto max-h-[92dvh] w-[min(32rem,calc(100vw-1.5rem))] overflow-y-auto rounded-2xl border border-line bg-white p-0 shadow-lift backdrop:bg-navy/60 backdrop:backdrop-blur-sm"
+        className="loan-dialog m-auto max-h-[92dvh] w-[min(32rem,calc(100vw-1.5rem))] overflow-y-auto rounded-2xl border border-line bg-white p-0 shadow-lift backdrop:bg-navy/60 backdrop:backdrop-blur-[6px]"
       >
         <div className="relative p-6 sm:p-8">
           <button

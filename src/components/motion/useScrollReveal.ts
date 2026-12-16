@@ -12,12 +12,16 @@ function getObserver() {
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
+        // Very tall elements (e.g. a one-column card grid on a phone) can never reach 20% visible;
+        // treat "a fifth of the viewport is filled by it" as in view too.
+        const fillsViewport = entry.rootBounds ? entry.intersectionRect.height >= entry.rootBounds.height * viewport.threshold : false;
+        if (entry.intersectionRatio < viewport.threshold && !fillsViewport) continue;
         callbacks.get(entry.target)?.();
         callbacks.delete(entry.target);
         observer?.unobserve(entry.target);
       }
     },
-    { rootMargin: viewport.rootMargin, threshold: viewport.threshold },
+    { rootMargin: viewport.rootMargin, threshold: [0, 0.02, 0.05, 0.1, viewport.threshold] },
   );
   return observer;
 }
@@ -30,24 +34,44 @@ function getObserver() {
  *
  * `onPending` lets groups prepare children (e.g. stagger delays) before hiding.
  */
-export function useScrollReveal(ref: RefObject<HTMLElement | null>, onPending?: (el: HTMLElement) => void) {
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || MOTION_INTENSITY === 0) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.88) return;
+type Job = { el: HTMLElement; onPending?: (el: HTMLElement) => void; cancelled: boolean };
+let queue: Job[] = [];
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) el.dataset.revealMode = "fade";
+/**
+ * All reveals mount in the same commit. Measuring each one right after the previous one changed classes
+ * would force a layout per element, so they're batched: every measurement first, then every class change.
+ */
+function flush() {
+  const jobs = queue;
+  queue = [];
+  const live = jobs.filter((j) => !j.cancelled);
+  const limit = window.innerHeight * 0.88;
+  const below = live.filter((j) => j.el.getBoundingClientRect().top >= limit); // reads only
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io = getObserver();
+  for (const { el, onPending } of below) {
+    // writes only
+    if (reduced) el.dataset.revealMode = "fade";
     onPending?.(el);
     el.classList.add("reveal-pending");
-
-    const io = getObserver();
     callbacks.set(el, () => {
       el.classList.add("reveal-in");
       el.classList.remove("reveal-pending");
     });
     io.observe(el);
+  }
+}
+
+export function useScrollReveal(ref: RefObject<HTMLElement | null>, onPending?: (el: HTMLElement) => void) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || MOTION_INTENSITY === 0) return;
+    const job: Job = { el, onPending, cancelled: false };
+    if (queue.length === 0) queueMicrotask(flush);
+    queue.push(job);
     return () => {
-      io.unobserve(el);
+      job.cancelled = true;
+      observer?.unobserve(el);
       callbacks.delete(el);
       el.classList.remove("reveal-pending");
     };

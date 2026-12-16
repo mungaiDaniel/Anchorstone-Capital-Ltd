@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SplitHeading } from "@/components/motion/SplitHeading";
 import Image from "next/image";
 import { Download } from "lucide-react";
 import { news, profilePdf, siteConfig } from "@/content/site";
@@ -25,9 +26,7 @@ export default function MediaPage() {
 
       <section aria-labelledby="news-title" className="bg-paper py-12 sm:py-16">
         <Container>
-          <h2 id="news-title" className="text-3xl sm:text-4xl">
-            News &amp; announcements
-          </h2>
+          <SplitHeading id="news-title" text="News & announcements" className="text-3xl sm:text-4xl" />
           {news.length === 0 ? (
             <p className="mt-6 rounded-2xl border border-dashed border-line bg-white p-10 text-center text-body">
               News and announcements will appear here.
@@ -49,7 +48,7 @@ export default function MediaPage() {
                       <h3 className="mt-2 text-2xl">{n.title}</h3>
                       <p className="mt-3 text-body">{n.summary}</p>
                       {n.href && (
-                        <a href={n.href} className="mt-4 inline-block font-semibold text-brand hover:underline">
+                        <a href={n.href} className="mt-4 inline-block font-semibold text-brand link-body">
                           Read more<span className="sr-only"> about {n.title}</span>
                         </a>
                       )}
@@ -66,18 +65,16 @@ export default function MediaPage() {
         <Container>
           <div className="grid gap-8 rounded-2xl bg-tint p-7 sm:p-10 lg:grid-cols-2">
             <div>
-              <h2 id="press-title" className="text-3xl">
-                Press enquiries
-              </h2>
+              <SplitHeading id="press-title" text="Press enquiries" className="text-3xl" />
               <p className="mt-3 text-body">Journalists and media partners can reach us directly for interviews, comment and company information.</p>
               <ul className="mt-5 space-y-2 font-semibold">
                 <li>
-                  <a href={contact.email.href} className="text-brand hover:underline">
+                  <a href={contact.email.href} className="text-brand link-body">
                     {contact.email.display}
                   </a>
                 </li>
                 <li>
-                  <a href={contact.phone.href} className="text-brand hover:underline">
+                  <a href={contact.phone.href} className="text-brand link-body">
                     {contact.phone.display}
                   </a>
                 </li>

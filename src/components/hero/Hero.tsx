@@ -1,8 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useEffect, useRef, useState, type RefObject } from "react";
+import { distance } from "@/lib/motion";
+import { Watermark } from "@/components/ui/Watermark";
 import { MOBILE_QUERY } from "./config";
 import { HeroBackground } from "./HeroBackground";
 import { HeroContent } from "./HeroContent";
@@ -97,6 +99,7 @@ export function Hero() {
         </div>
       )}
 
+      <HeroWatermark heroRef={heroRef} />
       <HeroContent heroRef={heroRef} />
 
       {/* Soft curved hand-off into the next (light lavender) section */}
@@ -113,5 +116,17 @@ export function Hero() {
         className="pointer-events-none absolute inset-x-0 bottom-14 h-24 bg-linear-to-t from-brand-200/10 to-transparent sm:bottom-20"
       />
     </section>
+  );
+}
+
+/** Faint monogram behind the hero copy; drifts 20px as the hero scrolls away (parallax). */
+function HeroWatermark({ heroRef }: { heroRef: RefObject<HTMLElement | null> }) {
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], [0, distance.watermark]);
+  return (
+    <m.div aria-hidden="true" style={reduce ? undefined : { y }} className="pointer-events-none absolute inset-0 -z-[4] overflow-hidden">
+      <Watermark className="top-1/2 right-[-4%] -translate-y-1/2 lg:right-[4%]" />
+    </m.div>
   );
 }

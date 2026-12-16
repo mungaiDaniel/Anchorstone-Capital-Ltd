@@ -2,7 +2,7 @@
 
 import { useActionState, useId, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2 } from "lucide-react";
+import { SuccessCheck } from "@/components/ui/SuccessCheck";
 import { submitQuickApply } from "@/app/actions";
 import { contactTimes } from "@/content/site";
 import { initialFormState, parseForm, quickApplySchema, quickProductOptions, type FormErrors } from "@/lib/forms/schemas";
@@ -33,7 +33,7 @@ export function QuickApplyForm({
   if (state.status === "success") {
     return (
       <div role="status" className={`text-center ${className}`}>
-        <CheckCircle2 aria-hidden="true" className="mx-auto size-12 text-brand" strokeWidth={1.5} />
+        <SuccessCheck className="mx-auto" />
         <H className="mt-4 text-3xl">Thank you — our team will call you shortly.</H>
         {state.reference && (
           <p className="mt-3 text-body">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { siteConfig, whatsappUrl } from "@/content/site";
 import { breadcrumbJsonLd, organizationJsonLd, pageMetadata } from "@/lib/seo";
@@ -34,7 +35,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact-
       icon: Phone,
       label: "Call us",
       content: (
-        <a href={contact.phone.href} className="font-semibold text-brand hover:underline">
+        <a href={contact.phone.href} className="font-semibold text-brand link-body">
           {contact.phone.display}
         </a>
       ),
@@ -43,7 +44,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact-
       icon: Mail,
       label: "Email us",
       content: (
-        <a href={contact.email.href} className="font-semibold break-all text-brand hover:underline">
+        <a href={contact.email.href} className="font-semibold break-all text-brand link-body">
           {contact.email.display}
         </a>
       ),
@@ -54,7 +55,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact-
             icon: MessageCircle,
             label: "WhatsApp",
             content: (
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand link-body">
                 Chat with us<span className="sr-only"> (opens in a new tab)</span>
               </a>
             ),
@@ -71,7 +72,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact-
       <section aria-label="Contact" className="bg-paper pb-16 sm:pb-20">
         <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
           <div>
-            <h2 className="text-3xl">Our details</h2>
+            <SplitHeading text="Our details" className="text-3xl" />
             <ul className="mt-8 space-y-6">
               {details.map(({ icon: IconCmp, label, content }) => (
                 <li key={label} className="flex items-start gap-4">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { SuccessCheck } from "@/components/ui/SuccessCheck";
 import { submitContact } from "@/app/actions";
 import { contactTopics } from "@/content/site";
 import { contactSchema, initialFormState, parseForm, type FormErrors } from "@/lib/forms/schemas";
@@ -15,7 +15,7 @@ export function ContactForm({ initialTopic = "general" }: { initialTopic?: strin
   if (state.status === "success") {
     return (
       <div role="status" className="rounded-2xl border border-line bg-white p-8 text-center shadow-soft sm:p-12">
-        <CheckCircle2 aria-hidden="true" className="mx-auto size-12 text-brand" strokeWidth={1.5} />
+        <SuccessCheck className="mx-auto" />
         <h2 className="mt-5 text-3xl">Thank you — message received</h2>
         <p className="mx-auto mt-3 max-w-md text-body">
           A member of our team will get back to you shortly. If it’s urgent, please call us.

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SplitHeading } from "@/components/motion/SplitHeading";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
@@ -92,13 +93,14 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       {/* 1. Hero */}
       <PageHero
         image={getProductImage(product.slug)}
+        imageStyle="panel"
         eyebrow={product.categoryTag}
         title={product.name}
         intro={product.tagline}
         breadcrumb={[{ label: "Products", href: "/products" }, { label: product.name }]}
         aside={<IconBadge name={product.icon} tone="dark" size="lg" className="!size-40 [&_svg]:!size-16" />}
       >
-        <Pill tone="dark" className="mr-2">
+        <Pill tone="dark" className="hero-pop mr-2">
           {product.amountLabel}
         </Pill>
         <ApplyButton preset={{ product: product.slug }} variant="light" size="lg" arrow>
@@ -114,9 +116,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         <Container className="max-w-4xl">
           <Reveal>
             <Eyebrow>Overview</Eyebrow>
-            <h2 id="intro-title" className="mt-4 text-3xl sm:text-4xl">
-              Designed around your goals.
-            </h2>
+            <SplitHeading id="intro-title" text="Designed around your goals." className="mt-4 text-3xl sm:text-4xl" />
             <p className="mt-5 text-xl leading-relaxed text-ink">{product.intro}</p>
           </Reveal>
         </Container>
@@ -193,7 +193,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           </div>
           <p className="mt-6 text-sm">
             More questions?{" "}
-            <Link href="/faq" className="font-semibold text-brand hover:underline">
+            <Link href="/faq" className="font-semibold text-brand link-body">
               Read all FAQs
             </Link>
           </p>
@@ -214,9 +214,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       <section aria-labelledby="others-title" className="border-t border-line bg-white py-16 sm:py-20">
         <Container>
           <Eyebrow>Explore more</Eyebrow>
-          <h2 id="others-title" className="mt-3 text-3xl">
-            Related products
-          </h2>
+          <SplitHeading id="others-title" text="Related products" className="mt-3 text-3xl" />
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {others.map((p) => (
               <li key={p.slug}>

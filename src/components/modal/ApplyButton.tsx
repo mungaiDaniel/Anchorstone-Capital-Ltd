@@ -15,7 +15,7 @@ export function ApplyButton({
 }: { preset?: QuickApplyPreset; arrow?: boolean; children: ReactNode } & Omit<ComponentProps<typeof Button>, "onClick" | "children">) {
   const { open } = useLoanModal();
   return (
-    <Button {...props} onClick={() => open(preset)}>
+    <Button {...props} className={`active:scale-[0.98] ${props.className ?? ""}`} onClick={() => open(preset)}>
       {children}
       {arrow && <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-1" />}
     </Button>

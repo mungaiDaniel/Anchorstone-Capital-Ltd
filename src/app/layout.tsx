@@ -9,9 +9,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Providers } from "@/components/providers/Providers";
 import { siteConfig } from "@/content/site";
 import { motionCssVariables } from "@/lib/motion";
-import { ScrollProgress } from "@/components/motion/ScrollProgress";
-import { CustomCursor } from "@/components/motion/CustomCursor";
-import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { DeferredEffects } from "@/components/motion/DeferredEffects";
 import "./globals.css";
 
 const garamond = EB_Garamond({
@@ -67,9 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <Providers>
-          <SmoothScroll />
-          <ScrollProgress />
-          <CustomCursor />
+          <DeferredEffects />
           <LoanModalProvider>
             <TopBar />
             <Header />

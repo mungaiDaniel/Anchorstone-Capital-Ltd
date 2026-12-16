@@ -24,7 +24,7 @@ export function Parallax({ children, speed = 0.5, className = "" }: ParallaxProp
 
   return (
     <div ref={ref} className={className}>
-      <m.div style={reduce ? undefined : { y }} className="h-full w-full will-change-transform">
+      <m.div style={reduce ? undefined : { y }} className="h-full w-full">
         {children}
       </m.div>
     </div>

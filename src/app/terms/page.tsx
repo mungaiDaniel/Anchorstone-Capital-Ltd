@@ -60,7 +60,7 @@ export default function TermsPage() {
       body: (
         <p>
           How we use your data is explained in our{" "}
-          <Link href="/privacy" className="font-semibold text-brand hover:underline">
+          <Link href="/privacy" className="font-semibold text-brand link-body">
             Privacy Policy
           </Link>
           . These terms are governed by the laws of Kenya.

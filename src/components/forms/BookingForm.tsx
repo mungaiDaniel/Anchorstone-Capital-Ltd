@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { CalendarCheck } from "lucide-react";
+import { SuccessCheck } from "@/components/ui/SuccessCheck";
 import { submitBooking } from "@/app/actions";
 import { contactTopics } from "@/content/site";
 import { BOOKING_TIMES } from "@/lib/forms/booking";
@@ -25,7 +25,7 @@ export function BookingForm({ dates }: { dates: BookingDate[] }) {
   if (state.status === "success") {
     return (
       <div role="status" className="rounded-2xl border border-line bg-white p-8 text-center shadow-soft sm:p-12">
-        <CalendarCheck aria-hidden="true" className="mx-auto size-12 text-brand" strokeWidth={1.5} />
+        <SuccessCheck className="mx-auto" />
         <h2 className="mt-5 text-3xl">Appointment requested</h2>
         <p className="mx-auto mt-3 max-w-md text-body">
           We’ll call or email you to confirm your slot. {state.reference && <>Your reference is <strong className="text-ink">{state.reference}</strong>.</>}

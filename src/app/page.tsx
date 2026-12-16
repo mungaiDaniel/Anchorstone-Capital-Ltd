@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { MemberShowcase } from "@/components/team/TeamGrid";
+import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Check } from "lucide-react";
 import { ceo, featureHighlights, howItWorks, products, siteConfig, whyUs } from "@/content/site";
 import { absoluteUrl, organizationJsonLd } from "@/lib/seo";
@@ -110,9 +111,9 @@ export default function HomePage() {
         <Container className="grid gap-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
           <div>
             <SectionHeading id="why-title" eyebrow="Why Anchorstone" title="Your reliable financial partner." />
-            <ul className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+            <StaggerGroup as="ul" className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">
               {whyUs.map((w) => (
-                <li key={w.title} className="flex items-start gap-3">
+                <StaggerItem as="li" key={w.title} className="flex items-start gap-3">
                   <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-white">
                     <Check aria-hidden="true" className="size-4" strokeWidth={2.5} />
                   </span>
@@ -120,9 +121,9 @@ export default function HomePage() {
                     <h3 className="text-xl">{w.title}</h3>
                     <p className="mt-1 text-body">{w.text}</p>
                   </div>
-                </li>
+                </StaggerItem>
               ))}
-            </ul>
+            </StaggerGroup>
           </div>
           <Reveal className="on-dark relative isolate self-start overflow-hidden rounded-3xl bg-navy p-8 text-white sm:p-10">
             <Watermark className="-right-10 -bottom-16 !w-64" />
@@ -138,21 +139,10 @@ export default function HomePage() {
       <section aria-labelledby="ceo-title" className="bg-tint py-20 sm:py-28">
         <Container>
           <Reveal className="grid overflow-hidden rounded-3xl bg-white shadow-lift md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-            <div className="relative aspect-[4/5] md:aspect-auto md:min-h-[26rem]">
-              <Image
-                src={ceo.photo.src}
-                alt={ceo.photo.alt}
-                fill
-                sizes="(min-width: 768px) 40vw, 100vw"
-                className="object-cover"
-                style={{ objectPosition: ceo.photo.position }}
-              />
-            </div>
+            <MemberShowcase member={ceo} fill className="relative aspect-[4/5] md:aspect-auto md:min-h-[26rem]" sizes="(min-width: 768px) 40vw, 100vw" />
             <div className="p-8 sm:p-12">
               <Eyebrow>Leadership</Eyebrow>
-              <h2 id="ceo-title" className="mt-4 text-3xl sm:text-4xl">
-                {ceo.name}
-              </h2>
+              <SplitHeading id="ceo-title" text={ceo.name} className="mt-4 text-3xl sm:text-4xl" />
               <p className="mt-1 font-semibold text-brand">{ceo.role}</p>
               <p className="mt-5 line-clamp-3 text-body">{ceo.summary}</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">

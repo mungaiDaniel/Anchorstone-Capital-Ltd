@@ -2,7 +2,8 @@
 
 import { useActionState, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, CheckCircle2 } from "lucide-react";
+import { Check } from "lucide-react";
+import { SuccessCheck } from "@/components/ui/SuccessCheck";
 import { submitApplication } from "@/app/actions";
 import { getProduct, howItWorks, lendingProducts, siteConfig } from "@/content/site";
 import {
@@ -44,7 +45,7 @@ export function ApplyStepper({ initialProduct, initialAmount, initialTenure }: P
   if (state.status === "success") {
     return (
       <div role="status" className="rounded-2xl border border-line bg-white p-8 shadow-soft sm:p-12">
-        <CheckCircle2 aria-hidden="true" className="size-12 text-brand" strokeWidth={1.5} />
+        <SuccessCheck className="" />
         <h2 className="mt-5 text-3xl">Application received</h2>
         {state.reference && (
           <p className="mt-3 text-body">

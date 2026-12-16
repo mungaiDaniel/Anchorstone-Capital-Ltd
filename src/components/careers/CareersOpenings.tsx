@@ -124,6 +124,7 @@ export function CareersOpenings() {
               </Field>
               <Field
                 id="cr-cv"
+                floating={false}
                 label="CV"
                 required
                 error={errors.cv}

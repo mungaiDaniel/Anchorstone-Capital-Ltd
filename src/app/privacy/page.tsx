@@ -84,11 +84,11 @@ export default function PrivacyPage() {
       body: (
         <p>
           To use your rights or ask about this policy, email{" "}
-          <a href={contact.email.href} className="font-semibold text-brand hover:underline">
+          <a href={contact.email.href} className="font-semibold text-brand link-body">
             {contact.email.display}
           </a>{" "}
           or call{" "}
-          <a href={contact.phone.href} className="font-semibold text-brand hover:underline">
+          <a href={contact.phone.href} className="font-semibold text-brand link-body">
             {contact.phone.display}
           </a>
           .

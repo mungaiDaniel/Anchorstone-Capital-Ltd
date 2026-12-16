@@ -6,11 +6,13 @@ type Variant = "primary" | "secondary" | "ghost-light" | "light" | "link-arrow";
 type Size = "md" | "lg";
 
 const base =
-  "group inline-flex items-center justify-center gap-2 rounded-[10px] font-semibold tracking-tight transition-all duration-300 ease-out-expo hover:-translate-y-0.5 active:translate-y-0 disabled:pointer-events-none disabled:opacity-60";
+  "group inline-flex items-center justify-center gap-2 rounded-[10px] font-semibold tracking-tight transition-all duration-(--motion-base) ease-(--motion-ease) hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand text-white shadow-soft hover:bg-navy hover:shadow-lift",
-  secondary: "border border-line bg-white text-brand hover:border-brand hover:bg-tint",
+  // Navy at rest; a royal-blue fill slides in from the left on hover / focus.
+  primary:
+    "relative isolate overflow-hidden bg-navy text-white shadow-soft before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:bg-brand before:transition-transform before:duration-(--motion-base) before:ease-(--motion-ease) hover:shadow-lift hover:before:scale-x-100 focus-visible:before:scale-x-100",
+  secondary: "border border-line bg-white text-brand hover:border-brand hover:text-navy",
   "link-arrow": "!h-auto !rounded-none !px-0 text-brand hover:text-navy hover:translate-y-0",
   "ghost-light": "on-dark border border-white/30 text-white hover:border-white hover:bg-white/10",
   light: "on-dark bg-white text-navy shadow-soft hover:bg-tint hover:shadow-lift",

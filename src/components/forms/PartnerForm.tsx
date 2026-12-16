@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2 } from "lucide-react";
+import { SuccessCheck } from "@/components/ui/SuccessCheck";
 import { submitPartner } from "@/app/actions";
 import { PARTNER_TYPES, initialFormState, parseForm, partnerSchema, type FormErrors } from "@/lib/forms/schemas";
 import { Button } from "@/components/ui/Button";
@@ -15,7 +15,7 @@ export function PartnerForm() {
   if (state.status === "success") {
     return (
       <div role="status" className="rounded-2xl bg-white p-8 text-center shadow-soft sm:p-12">
-        <CheckCircle2 aria-hidden="true" className="mx-auto size-12 text-brand" strokeWidth={1.5} />
+        <SuccessCheck className="mx-auto" />
         <h3 className="mt-5 text-3xl">Thank you — we’ll be in touch</h3>
         <p className="mx-auto mt-3 max-w-md text-body">A member of our team will contact you about working together.</p>
       </div>

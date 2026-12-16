@@ -14,6 +14,7 @@ import {
 } from "@/lib/loan-calculator";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { AnimatedNumber } from "@/components/motion/AnimatedNumber";
 import { ApplyButton } from "@/components/modal/ApplyButton";
 
 const fill = (value: number, min: number, max: number) => ({ "--fill": `${((value - min) / (max - min)) * 100}%` }) as CSSProperties;
@@ -119,17 +120,27 @@ export function LoanCalculator() {
           </div>
 
           <div className="on-dark flex flex-col justify-between gap-8 bg-navy p-6 text-white sm:p-10">
-            <div aria-live="polite">
+            <div>
+              {/* Screen readers get the settled figures; the visible numbers glide (and are aria-hidden) */}
+              <p className="sr-only" aria-live="polite">
+                Monthly instalment {formatKes(estimate.instalment)}. Total repayment {formatKes(estimate.total)}. Total interest {formatKes(estimate.interest)}.
+              </p>
               <p className="eyebrow text-on-navy">Monthly instalment</p>
-              <p className="mt-2 font-heading text-5xl text-white">{formatKes(estimate.instalment)}</p>
+              <p className="mt-2 font-heading text-5xl text-white">
+                <AnimatedNumber value={estimate.instalment} format={formatKes} />
+              </p>
               <dl className="mt-8 space-y-4 text-sm">
                 <div className="flex justify-between gap-4 border-t border-white/15 pt-4">
                   <dt className="text-on-navy">Total repayment</dt>
-                  <dd className="font-semibold">{formatKes(estimate.total)}</dd>
+                  <dd className="font-semibold">
+                    <AnimatedNumber value={estimate.total} format={formatKes} />
+                  </dd>
                 </div>
                 <div className="flex justify-between gap-4 border-t border-white/15 pt-4">
                   <dt className="text-on-navy">Total interest</dt>
-                  <dd className="font-semibold">{formatKes(estimate.interest)}</dd>
+                  <dd className="font-semibold">
+                    <AnimatedNumber value={estimate.interest} format={formatKes} />
+                  </dd>
                 </div>
               </dl>
             </div>

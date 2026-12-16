@@ -11,7 +11,7 @@
   --color-navy: #0b1050;
   --color-ink: #171a3a;
   --color-body: #3d4163;
-  --color-muted: #6e7395;
+  --color-muted: #5a5f82; /* 5.9:1 on white, 5.3:1 on tint (was #6e7395, 4.5:1) */
   --color-tint: #eef0fa;
   --color-tint-2: #dde0f5;
   --color-paper: #fbfbfe;
@@ -114,7 +114,7 @@
 
   /* ── Home hero: CSS-only entrance so the copy shows from first paint ── */
   .hero-in {
-    animation: hero-rise 0.9s var(--ease-out-expo) var(--d, 0s) both;
+    animation: hero-rise 0.5s var(--ease-out-expo) var(--d, 0s) both;
   }
   .hero-word {
     animation: hero-word 1s var(--ease-out-expo) var(--d, 0s) both;
@@ -122,8 +122,35 @@
   .hero-fade-in {
     animation: hero-fade 0.8s ease-out both;
   }
+  /* Product hero photo panel: diagonal left edge slides in from the right on load */
+  .hero-panel {
+    clip-path: polygon(34% 0, 100% 0, 100% 100%, 12% 100%);
+    animation: hero-panel-in 0.9s var(--motion-ease) both;
+  }
+  @keyframes hero-panel-in {
+    from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); }
+  }
+  @media (max-width: 1023px) {
+    .hero-panel { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+    @keyframes hero-panel-in {
+      from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); }
+    }
+  }
+  /* The amount pill pops in last, once the panel has landed */
+  .hero-pop {
+    animation: hero-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.95s both;
+  }
+  @keyframes hero-pop {
+    from { opacity: 0; transform: scale(0.6); }
+  }
+  .hero-card {
+    animation: hero-card 0.5s var(--ease-out-expo) var(--d, 0s) both;
+  }
   @keyframes hero-rise {
     from { opacity: 0; transform: translateY(18px); }
+  }
+  @keyframes hero-card {
+    from { opacity: 0; transform: translateY(32px); }
   }
   @keyframes hero-word {
     from { opacity: 0; transform: translateY(0.35em); filter: blur(12px); }
@@ -170,7 +197,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .field-shake,
+  .field-error,
+  .wa-ring,
+  dialog.loan-dialog[open],
+  dialog.loan-dialog[open]::backdrop,
   .hero-in,
+  .hero-panel,
+  .hero-pop,
+  .hero-card,
+  .sh-load .sh-word,
   .hero-word,
   .hero-fade-in {
     animation: none;
@@ -276,6 +312,116 @@
       filter var(--motion-base) var(--motion-ease);
     transition-delay: calc(var(--reveal-delay, 0s) + var(--i) * var(--split-step));
   }
+
+  /* ── Team cards (<TeamCard>) ─────────────────────────────────────────────── */
+  .team-card {
+    transition: opacity var(--motion-base) var(--motion-ease), translate var(--motion-base) var(--motion-ease);
+  }
+  .team-card-body {
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow var(--motion-base) var(--motion-ease);
+  }
+  .team-card-photo {
+    transition: transform var(--motion-base) var(--motion-ease);
+  }
+  .team-card-static {
+    display: block;
+  }
+  .team-card-panel,
+  .team-card-cta {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .team-card-static {
+      display: none;
+    }
+    .team-card-panel {
+      display: block;
+      transform: translateY(100%);
+      transition: transform var(--motion-base) var(--motion-ease);
+    }
+    .team-card-cta {
+      display: inline-flex;
+      opacity: 0;
+      transition: opacity var(--motion-fast) var(--motion-ease);
+    }
+    .team-stagger {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--motion-base) var(--motion-ease), transform var(--motion-base) var(--motion-ease);
+    }
+    .team-card:is(:hover, :focus-visible) {
+      translate: 0 -6px;
+    }
+    .team-card:is(:hover, :focus-visible) .team-card-body {
+      box-shadow: var(--shadow-lift);
+    }
+    .team-card:is(:hover, :focus-visible) .team-card-photo {
+      transform: scale(1.05);
+    }
+    .team-card:is(:hover, :focus-visible) .team-card-panel {
+      transform: translateY(0);
+    }
+    .team-card:is(:hover, :focus-visible) .team-card-cta {
+      opacity: 1;
+      transition-delay: 0.15s;
+    }
+    .team-card:is(:hover, :focus-visible) .team-stagger {
+      opacity: 1;
+      transform: none;
+      transition-delay: calc(0.18s + var(--n) * var(--motion-stagger, 0.08s));
+    }
+    /* Everyone else steps back so the hovered person stands out */
+    .team-grid:has(.team-card:is(:hover, :focus-visible)) .team-card:not(:is(:hover, :focus-visible)) {
+      opacity: 0.6;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .team-card,
+    .team-card-photo,
+    .team-card-panel,
+    .team-card-cta,
+    .team-stagger {
+      transition-duration: 0.01s !important;
+      transition-delay: 0s !important;
+    }
+    .team-card:is(:hover, :focus-visible) {
+      translate: none;
+    }
+    .team-card:is(:hover, :focus-visible) .team-card-photo {
+      transform: none;
+    }
+  }
+
+  /* <SplitHeading>: word-by-word mask + slide-up */
+  .sh-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+  .sh-word {
+    display: inline-block;
+  }
+  /* Hero heading: runs once on load, no JS needed */
+  .sh-load .sh-word {
+    animation: sh-rise 0.6s var(--motion-ease) calc(var(--reveal-delay, 0s) + var(--i) * var(--sh-step, 0.08s)) both;
+  }
+  @keyframes sh-rise {
+    from { transform: translate3d(0, 110%, 0); }
+  }
+  .reveal-pending .sh-word {
+    transform: translate3d(0, 110%, 0);
+  }
+  .reveal-in .sh-word {
+    transition: transform var(--motion-slow) var(--motion-ease);
+    transition-delay: calc(var(--reveal-delay, 0s) + var(--i) * var(--sh-step, var(--motion-word-stagger)));
+  }
+  [data-reveal-mode="fade"].reveal-pending .sh-word {
+    transform: none;
+    opacity: 0;
+  }
   @keyframes split-in {
     from { opacity: 0; transform: translate3d(0, 0.45em, 0); filter: blur(var(--motion-blur)); }
   }
@@ -322,6 +468,111 @@
   }
 
   /* Links: underline that draws in on hover/focus */
+  /* Body-text links: underline draws in from the left (background-size 0 → 100%) */
+  .link-body {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 1px;
+    transition: background-size var(--motion-base) var(--motion-ease);
+  }
+  .link-body:hover,
+  .link-body:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Floating-label form fields (<Field>) */
+  .fl {
+    position: relative;
+  }
+  .fl > label {
+    position: absolute;
+    z-index: 1;
+    left: 0.7rem;
+    top: 1.3rem;
+    padding: 0 0.3rem;
+    pointer-events: none;
+    font-weight: 500;
+    color: var(--color-muted);
+    transform-origin: left center;
+    /* white only behind the half that straddles the border */
+    background: linear-gradient(to bottom, transparent 50%, #fff 50%);
+    transition: transform var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease);
+  }
+  .fl:focus-within > label,
+  .fl:has(:is(input, textarea):not(:placeholder-shown)) > label,
+  .fl:has(select) > label,
+  .fl:has(:is(input, textarea):not([placeholder])) > label {
+    transform: translateY(-1.4rem) scale(0.82);
+    color: var(--color-brand);
+  }
+  .fl:has([aria-invalid="true"]) > label {
+    color: var(--color-danger);
+  }
+  .fl :is(input, textarea)::placeholder {
+    opacity: 0;
+    transition: opacity var(--motion-fast) var(--motion-ease);
+  }
+  .fl :is(input, textarea):focus::placeholder {
+    opacity: 1;
+  }
+  /* Validation error: gentle shake + message that rises in */
+  .field-shake {
+    animation: field-shake 0.4s var(--motion-ease);
+  }
+  @keyframes field-shake {
+    20% { transform: translateX(-5px); }
+    45% { transform: translateX(4px); }
+    70% { transform: translateX(-2px); }
+    100% { transform: none; }
+  }
+  .field-error {
+    animation: field-error-in var(--motion-fast) var(--motion-ease) both;
+  }
+  @keyframes field-error-in {
+    from { opacity: 0; transform: translateY(-4px); }
+  }
+
+  /* Success check mark draws itself */
+  .check-circle {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: check-draw 0.5s var(--motion-ease) 0.05s forwards;
+  }
+  .check-tick {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: check-draw 0.35s var(--motion-ease) 0.45s forwards;
+  }
+  @keyframes check-draw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* Loan modal: scale 0.96 → 1 + fade, blurred backdrop */
+  dialog.loan-dialog[open] {
+    animation: modal-in var(--motion-base) var(--motion-ease);
+  }
+  dialog.loan-dialog[open]::backdrop {
+    animation: modal-backdrop var(--motion-base) var(--motion-ease);
+  }
+  @keyframes modal-in {
+    from { opacity: 0; transform: scale(0.96); }
+  }
+  @keyframes modal-backdrop {
+    from { opacity: 0; }
+  }
+
+  /* WhatsApp button: soft pulse ring, 3 pulses 6s apart, then it stops */
+  .wa-ring {
+    opacity: 0;
+    animation: wa-pulse 6s ease-out 1.5s 3 forwards;
+  }
+  @keyframes wa-pulse {
+    0% { transform: scale(1); opacity: 0.55; }
+    22%, 100% { transform: scale(1.8); opacity: 0; }
+  }
+
   .link-draw {
     background-image: linear-gradient(currentColor, currentColor);
     background-size: 0% 1px;
@@ -336,10 +587,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .check-circle,
+  .check-tick {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   /* Reveals become plain, quick fades; loops stop. */
   .reveal-in[data-reveal],
   .reveal-in [data-stagger-item],
-  .reveal-in .split-unit {
+  .reveal-in .split-unit,
+  .reveal-in .sh-word {
     transition: opacity var(--motion-fast) linear !important;
   }
   .reveal-load,

@@ -27,6 +27,7 @@ export function PageHero({
   aside,
   fill = "var(--color-paper)",
   image,
+  imageStyle = "full",
 }: {
   eyebrow: string;
   /** Plain text (split into words for the reveal). */
@@ -42,6 +43,8 @@ export function PageHero({
   fill?: string;
   /** Slot photo shown behind the navy gradient. */
   image?: SiteImage;
+  /** "panel": the photo sits on the right with a diagonal left edge that slides in on load (0.9s). */
+  imageStyle?: "full" | "panel";
 }) {
   return (
     <>
@@ -50,9 +53,15 @@ export function PageHero({
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-[radial-gradient(120%_100%_at_30%_20%,var(--color-brand-800),var(--color-brand-950)_65%,var(--color-night))]"
         />
-        {image && (
+        {image && imageStyle === "full" && (
           <div className="absolute inset-0 -z-10">
             <SitePhoto image={image} sizes="100vw" overlay />
+          </div>
+        )}
+        {image && imageStyle === "panel" && (
+          <div className="hero-panel absolute inset-y-0 right-0 -z-10 w-full lg:w-[64%]">
+            <SitePhoto image={image} sizes="(min-width: 1024px) 64vw, 100vw" priority />
+            <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-brand-950/85 via-brand-950/45 to-brand-950/10 max-lg:from-brand-950/80 max-lg:to-brand-950/60" />
           </div>
         )}
         <AuroraBackground className="-z-10 opacity-70" />

@@ -2,19 +2,20 @@
 
 import Link from "next/link";
 import { m, useScroll, useTransform } from "motion/react";
-import { Fragment, type CSSProperties, type RefObject } from "react";
+import type { CSSProperties, RefObject } from "react";
 import { heroCopy, siteConfig } from "@/content/site";
 import { effect } from "@/lib/motion";
 import { ArrowRightIcon, SparkleIcon } from "@/components/ui/icons";
 import { Icon } from "@/components/ui/Icon";
+import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Marquee } from "@/components/motion/Marquee";
 import { useLoanModal } from "@/components/modal/LoanModalProvider";
 import { QuickApplyForm } from "@/components/forms/QuickApplyForm";
 
 // ─── Tweakables ──────────────────────────────────────────────────────────────
-/** Entrance cascade timings (seconds). The whole sequence lands in ~1.5 s. */
-const TIMING = { badge: 0.45, firstWord: 0.55, wordStep: 0.07, body: 1.0, buttons: 1.12, card: 0.9, trust: 1.28 };
+/** Entrance cascade timings (seconds). The whole sequence lands in ~1.2 s. */
+const TIMING = { badge: 0.05, firstWord: 0.15, wordStep: 0.08, body: 0.55, buttons: 0.62, card: 0.7, trust: 0.75 };
 /** Marquee loop duration (seconds) — larger = slower. */
 const MARQUEE_SECONDS = effect.marqueeSeconds;
 
@@ -30,8 +31,6 @@ export function HeroContent({ heroRef }: { heroRef: RefObject<HTMLElement | null
   const y = useTransform(scrollYProgress, [0, 1], [0, -90]);
   const { open } = useLoanModal();
 
-  let word = 0;
-  const lastLine = heroCopy.headline.length - 1;
   return (
     <m.div style={{ opacity, y }} className="relative mx-auto w-full max-w-7xl min-w-0 px-4 sm:px-6 lg:px-8">
       <div className="grid items-start gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
@@ -54,30 +53,16 @@ export function HeroContent({ heroRef }: { heroRef: RefObject<HTMLElement | null
             {siteConfig.motto}
           </p>
 
-          <h1 className="mt-3 text-[2.6rem] leading-[1.05] tracking-[-0.02em] !text-white sm:text-6xl lg:text-7xl">
-            {heroCopy.headline.map((line, li) => (
-              <span key={line} className="block">
-                {line.split(" ").map((w, wi) => {
-                  const d = TIMING.firstWord + word++ * TIMING.wordStep;
-                  const accent = li === lastLine;
-                  return (
-                    <Fragment key={w}>
-                      {/* Real spaces between words, so search engines and screen readers read the sentence */}
-                      {wi > 0 && " "}
-                      <span
-                        className={`hero-word inline-block bg-linear-to-b pb-[0.08em] text-transparent bg-clip-text ${
-                          accent ? "from-brand-200 to-brand-200 italic" : "from-white via-white to-brand-200"
-                        }`}
-                        style={delay(d)}
-                      >
-                        {w}
-                      </span>
-                    </Fragment>
-                  );
-                })}
-              </span>
-            ))}
-          </h1>
+          <SplitHeading
+            as="h1"
+            text={heroCopy.headline}
+            trigger="load"
+            delay={TIMING.firstWord}
+            step={TIMING.wordStep}
+            className="mt-3 text-[2.6rem] leading-[1.05] tracking-[-0.02em] !text-white sm:text-6xl lg:text-7xl"
+            wordClassName="bg-linear-to-b from-white via-white to-brand-200 bg-clip-text pb-[0.08em] text-transparent"
+            lastLineClassName="!from-brand-200 !to-brand-200 italic"
+          />
 
           <p className="hero-in mt-6 max-w-xl text-base leading-relaxed text-brand-100 sm:text-lg" style={delay(TIMING.body)}>
             {heroCopy.intro}
@@ -120,7 +105,7 @@ export function HeroContent({ heroRef }: { heroRef: RefObject<HTMLElement | null
         </div>
 
         <div
-          className="hero-in on-light rounded-2xl border border-white/20 bg-white p-6 text-body shadow-lift sm:p-8"
+          className="hero-card on-light rounded-2xl border border-white/20 bg-white p-6 text-body shadow-lift sm:p-8"
           style={delay(TIMING.card)}
         >
           <QuickApplyForm heading="Apply for a Loan" className="[&_h2]:text-ink" />

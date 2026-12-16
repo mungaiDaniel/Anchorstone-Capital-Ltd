@@ -30,3 +30,6 @@ type ItemProps = ComponentPropsWithoutRef<"div"> & { as?: "div" | "li" | "articl
 export function StaggerItem({ as: Tag = "div", ...props }: ItemProps) {
   return <Tag data-stagger-item="" {...(props as object)} />;
 }
+
+/** Spec names: <RevealStagger> staggers its <RevealStaggerItem> children when it scrolls into view. */
+export { StaggerGroup as RevealStagger, StaggerItem as RevealStaggerItem };

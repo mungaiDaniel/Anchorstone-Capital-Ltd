@@ -27,6 +27,12 @@ export type IconName =
   | "target"
   | "message-circle";
 
+/** Feature switches. Set a flag to false to turn the feature off site-wide. */
+export const features = {
+  /** Blue dot cursor that grows into a "View" ring over team and product cards (desktop mouse only). */
+  customCursor: true,
+} as const;
+
 export const siteConfig = {
   name: "Anchorstone Capital Limited",
   shortName: "Anchorstone Capital",

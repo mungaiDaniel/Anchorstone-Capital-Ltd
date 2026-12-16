@@ -16,7 +16,7 @@ const k = MOTION_INTENSITY;
 /** Cubic-bezier curves (arrays for Motion, strings for CSS). */
 export const ease = {
   /** Default: fast start, long soft landing. */
-  out: [0.16, 1, 0.3, 1] as [number, number, number, number],
+  out: [0.22, 1, 0.36, 1] as [number, number, number, number],
   /** Symmetric, for loops and wipes. */
   inOut: [0.65, 0, 0.35, 1] as [number, number, number, number],
 };
@@ -24,9 +24,9 @@ export const cssEase = (curve: readonly number[]) => `cubic-bezier(${curve.join(
 
 /** Durations in seconds. */
 export const duration = {
-  fast: 0.2,
-  base: 0.45,
-  slow: 0.65,
+  fast: 0.25,
+  base: 0.6,
+  slow: 0.9,
   /** Page transition wipe. */
   page: 0.35,
 };
@@ -37,6 +37,8 @@ export const spring = {
   snappy: { stiffness: 260, damping: 22, mass: 0.6 },
   /** Soft floaty follow (tilt, parallax smoothing). */
   soft: { stiffness: 120, damping: 20, mass: 1 },
+  /** Numbers that follow a slider: critically damped, so they glide and never overshoot. */
+  number: { stiffness: 170, damping: 26, restDelta: 0.4 },
   /** Progress bars. */
   progress: { stiffness: 140, damping: 30, restDelta: 0.001 },
 };
@@ -44,7 +46,7 @@ export const spring = {
 /** Stagger steps in seconds. */
 export const stagger = {
   /** Between cards / list items. */
-  items: 0.05,
+  items: 0.08,
   /** Between words in <SplitText>. */
   words: 0.03,
   /** Between lines in <SplitText mode="lines">. */
@@ -53,10 +55,18 @@ export const stagger = {
 
 /** Distances in px, scaled by intensity. */
 export const distance = {
-  reveal: 20 * k,
+  /** Small and medium travel for UI motion. */
+  small: 16 * k,
+  medium: 32 * k,
+  /** Reveal slide-up (<Reveal>). */
+  reveal: 24 * k,
   revealSide: 28 * k,
   /** Max px a <Parallax> layer travels per unit of `speed`. */
   parallax: 120 * k,
+  /** Hero monogram drift on scroll. */
+  watermark: 20 * k,
+  /** Diagonal "shard" dividers drift slower than the content. */
+  shard: 14 * k,
   /** Max px a <Magnetic> element follows the cursor. */
   magnetic: 10 * k,
 };
@@ -75,10 +85,12 @@ export const effect = {
   auroraSeconds: 26 / Math.max(k, 0.2),
 };
 
-/** Viewport trigger: reveal when the element is 4% inside the viewport (from the bottom). */
+/** Viewport trigger: reveal once, when 20% of the element is visible. */
 export const viewport = {
-  rootMargin: "0px 0px -4% 0px",
-  threshold: 0,
+  rootMargin: "0px",
+  threshold: 0.2,
+  /** Parallax travel inside its frame, as a fraction of the image height (±6%). */
+  parallaxPct: 6,
 };
 
 /** Mobile gets lighter versions of pointer/parallax effects. */

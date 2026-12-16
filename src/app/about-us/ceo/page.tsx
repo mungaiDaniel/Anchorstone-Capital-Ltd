@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { SplitHeading } from "@/components/motion/SplitHeading";
+import { MemberShowcase } from "@/components/team/TeamGrid";
 import { ceo, siteConfig } from "@/content/site";
 import { absoluteUrl, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
@@ -41,22 +42,10 @@ export default function CeoPage() {
       <AboutShell current="/about-us/ceo" eyebrow="Leadership" title="Meet Our CEO" breadcrumbLabel="Meet Our CEO">
         <section aria-labelledby="ceo-name" className="bg-paper py-16 sm:py-20">
           <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
-            <Reveal className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-tint shadow-lift">
-              <Image
-                src={ceo.photo.src}
-                alt={ceo.photo.alt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-cover"
-                style={{ objectPosition: ceo.photo.position }}
-              />
-            </Reveal>
+            <MemberShowcase member={ceo} priority sizes="(min-width: 1024px) 40vw, 100vw" />
             <Reveal delay={0.1}>
               <Eyebrow>{ceo.role}</Eyebrow>
-              <h2 id="ceo-name" className="mt-4 text-4xl sm:text-5xl">
-                {ceo.name}
-              </h2>
+              <SplitHeading id="ceo-name" text={ceo.name} className="mt-4 text-4xl sm:text-5xl" />
               <p className="mt-6 text-lg leading-relaxed">{ceo.summary}</p>
               <ButtonLink href="/about-us/team" variant="link-arrow" arrow className="mt-6">
                 Meet the team
