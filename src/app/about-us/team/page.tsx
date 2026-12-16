@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getImage } from "@/content/images";
+import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
 import { siteConfig, team } from "@/content/site";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
@@ -28,7 +30,8 @@ export default function TeamPage() {
         intro="Experienced professionals providing direction, expertise and stewardship to Anchorstone Capital."
         breadcrumbLabel="Meet the Team"
       >
-        <section aria-label="Team members" className="bg-paper py-16 sm:py-20">
+        <section aria-label="Team members" className="relative isolate overflow-hidden bg-paper py-16 sm:py-20">
+        <SectionBackdrop image={getImage("about-boardroom")!} side="right" opacity={0.08} />
           <Container>
             <TeamGrid members={team} />
           </Container>

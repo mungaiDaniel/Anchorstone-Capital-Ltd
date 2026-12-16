@@ -13,6 +13,7 @@ import { IconBadge } from "@/components/ui/IconBadge";
 import { Pill } from "@/components/ui/Pill";
 import { Steps } from "@/components/ui/Steps";
 import { StatBand } from "@/components/ui/StatBand";
+import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
 import { CTABand } from "@/components/ui/CTABand";
 import { getImage } from "@/content/images";
 import { Watermark } from "@/components/ui/Watermark";
@@ -62,7 +63,8 @@ export default function HomePage() {
       <Hero />
 
       {/* 2. Feature highlights */}
-      <section aria-label="Why Anchorstone" className="bg-paper pt-6 pb-20 sm:pb-24">
+      <section aria-label="Why Anchorstone" className="relative isolate overflow-hidden bg-paper pt-6 pb-20 sm:pb-24">
+        <SectionBackdrop image={getImage("personal-secured-3")!} side="right" opacity={0.1} />
         <Container>
           <StaggerGroup as="ul" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {featureHighlights.map((f) => (
@@ -82,7 +84,8 @@ export default function HomePage() {
       </section>
 
       {/* 3. Products */}
-      <section id="products" aria-labelledby="products-title" className="bg-white py-20 sm:py-28">
+      <section id="products" aria-labelledby="products-title" className="relative isolate overflow-hidden bg-white py-20 sm:py-28">
+        <SectionBackdrop image={getImage("home-expressway")!} side="left" opacity={0.1} />
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading id="products-title" eyebrow="Our Products" title="Financial solutions for every goal." />
@@ -107,7 +110,8 @@ export default function HomePage() {
       <LoanCalculator />
 
       {/* 6. Why choose */}
-      <section aria-labelledby="why-title" className="bg-paper py-20 sm:py-28">
+      <section aria-labelledby="why-title" className="relative isolate overflow-hidden bg-paper py-20 sm:py-28">
+        <SectionBackdrop image={getImage("about-boardroom")!} side="left" opacity={0.12} />
         <Container className="grid gap-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
           <div>
             <SectionHeading id="why-title" eyebrow="Why Anchorstone" title="Your reliable financial partner." />
@@ -159,7 +163,8 @@ export default function HomePage() {
       </section>
 
       {/* 8. How it works */}
-      <section aria-labelledby="how-title" className="bg-paper py-20 sm:py-28">
+      <section aria-labelledby="how-title" className="relative isolate overflow-hidden bg-paper py-20 sm:py-28">
+        <SectionBackdrop image={getImage("how-it-works")!} side="right" opacity={0.16} />
         <Container>
           <SectionHeading id="how-title" eyebrow="How it works" title="Your next step, made clear." align="center" />
           <div className="mt-14">

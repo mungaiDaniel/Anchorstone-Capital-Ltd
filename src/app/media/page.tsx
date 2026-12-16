@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import Image from "next/image";
 import { Download } from "lucide-react";
@@ -24,7 +25,8 @@ export default function MediaPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Media Centre", path: "/media" }])} />
       <PageHero image={getImage("media")} eyebrow="Newsroom" title="Media Centre" breadcrumb={[{ label: "Media Centre" }]} />
 
-      <section aria-labelledby="news-title" className="bg-paper py-12 sm:py-16">
+      <section aria-labelledby="news-title" className="relative isolate overflow-hidden bg-paper py-12 sm:py-16">
+        <SectionBackdrop image={getImage("media-city")!} side="right" opacity={0.1} />
         <Container>
           <SplitHeading id="news-title" text="News & announcements" className="text-3xl sm:text-4xl" />
           {news.length === 0 ? (
@@ -61,7 +63,8 @@ export default function MediaPage() {
         </Container>
       </section>
 
-      <section aria-labelledby="press-title" className="bg-paper pb-20 sm:pb-28">
+      <section aria-labelledby="press-title" className="relative isolate overflow-hidden bg-paper pb-20 sm:pb-28">
+        <SectionBackdrop image={getImage("media-newspaper-2")!} side="left" opacity={0.1} />
         <Container>
           <div className="grid gap-8 rounded-2xl bg-tint p-7 sm:p-10 lg:grid-cols-2">
             <div>

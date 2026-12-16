@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
+import { getImage } from "@/content/images";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { siteConfig, whatsappUrl } from "@/content/site";
@@ -68,8 +70,9 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact-
   return (
     <>
       <JsonLd data={[organizationJsonLd(), breadcrumbJsonLd([{ name: "Contact Us", path: "/contact-us" }])]} />
-      <PageHero eyebrow="Contact Us" title="Talk to us." intro="Questions about a product, an application or a partnership? We’d love to hear from you." breadcrumb={[{ label: "Contact Us" }]} />
-      <section aria-label="Contact" className="bg-paper pb-16 sm:pb-20">
+      <PageHero image={getImage("partners-coffee")} eyebrow="Contact Us" title="Talk to us." intro="Questions about a product, an application or a partnership? We’d love to hear from you." breadcrumb={[{ label: "Contact Us" }]} />
+      <section aria-label="Contact" className="relative isolate overflow-hidden bg-paper pb-16 sm:pb-20">
+        <SectionBackdrop image={getImage("partners-coffee")!} side="right" opacity={0.1} />
         <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
           <div>
             <SplitHeading text="Our details" className="text-3xl" />
@@ -90,7 +93,8 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact-
           <ContactForm initialTopic={first(sp.topic)} />
         </Container>
       </section>
-      <section id="book" aria-label="Book an appointment" className="scroll-mt-24 bg-paper pb-16 sm:pb-20">
+      <section id="book" aria-label="Book an appointment" className="relative isolate overflow-hidden scroll-mt-24 bg-paper pb-16 sm:pb-20">
+        <SectionBackdrop image={getImage("about-collab")!} side="left" opacity={0.1} />
         <Container className="mx-auto max-w-3xl">
           <BookingForm dates={dates} />
         </Container>

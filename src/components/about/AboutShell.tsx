@@ -6,6 +6,12 @@ import { PageHero } from "@/components/ui/PageHero";
 import { CTABand } from "@/components/ui/CTABand";
 import { getImage } from "@/content/images";
 
+const heroSlots: Record<string, string> = {
+  "/about-us": "about-boardroom",
+  "/about-us/team": "about-collab",
+  "/about-us/ceo": "about-meeting-room",
+};
+
 /** Shared layout for the About section: hero + sub-navigation tabs + content + CTA band. */
 export function AboutShell({
   current,
@@ -26,7 +32,7 @@ export function AboutShell({
   return (
     <>
       <PageHero
-        image={current === "/about-us" ? undefined : getImage("about-values")}
+        image={getImage(heroSlots[current] ?? "about-values")}
         eyebrow={eyebrow}
         title={title}
         intro={intro}

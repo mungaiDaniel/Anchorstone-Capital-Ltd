@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
 import { careers, siteConfig } from "@/content/site";
 import { absoluteUrl, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
@@ -54,7 +55,8 @@ export default function CareersPage() {
         </ButtonLink>
       </PageHero>
 
-      <section aria-labelledby="why-title" className="bg-paper py-16 sm:py-24">
+      <section aria-labelledby="why-title" className="relative isolate overflow-hidden bg-paper py-16 sm:py-24">
+        <SectionBackdrop image={getImage("careers-laptop")!} side="right" opacity={0.12} />
         <Container>
           <SectionHeading id="why-title" eyebrow="Why work with us" title="Grow where your work matters." align="center" />
           <StaggerGroup as="ul" className="mt-12 grid gap-5 md:grid-cols-3">
@@ -71,7 +73,8 @@ export default function CareersPage() {
         </Container>
       </section>
 
-      <section aria-labelledby="life-title" className="bg-white py-16 sm:py-24">
+      <section aria-labelledby="life-title" className="relative isolate overflow-hidden bg-white py-16 sm:py-24">
+        <SectionBackdrop image={getImage("careers-office")!} side="left" opacity={0.1} />
         <Container>
           <SectionHeading id="life-title" eyebrow="Life at Anchorstone" title="How we work." />
           <div className="mt-12 space-y-8">

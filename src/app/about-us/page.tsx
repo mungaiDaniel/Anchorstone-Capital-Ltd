@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { about, aboutTabs, siteConfig } from "@/content/site";
@@ -64,7 +65,8 @@ export default function AboutPage() {
         </section>
 
         {/* Pillars */}
-        <section aria-labelledby="pillars-title" className="bg-tint py-20 sm:py-24">
+        <section aria-labelledby="pillars-title" className="relative isolate overflow-hidden bg-tint py-20 sm:py-24">
+        <SectionBackdrop image={getImage("about-meeting-room")!} side="right" opacity={0.16} />
           <Container>
             <SectionHeading id="pillars-title" eyebrow="What we stand for" title="Three pillars" align="center" />
             <StaggerGroup as="ul" className="mt-12 grid gap-5 md:grid-cols-3">
@@ -82,7 +84,8 @@ export default function AboutPage() {
         </section>
 
         {/* Core expertise + licence */}
-        <section aria-labelledby="expertise-title" className="bg-paper py-20 sm:py-24">
+        <section aria-labelledby="expertise-title" className="relative isolate overflow-hidden bg-paper py-20 sm:py-24">
+        <SectionBackdrop image={getImage("about-collab")!} side="left" opacity={0.12} />
           <Container>
             <SectionHeading id="expertise-title" eyebrow="Our foundation" title="Core expertise" />
             <ul className="mt-10 grid gap-4 md:grid-cols-3">

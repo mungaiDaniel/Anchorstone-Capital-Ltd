@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { images } from "@/content/images";
+import { getImage, images } from "@/content/images";
 import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
@@ -14,7 +14,7 @@ export default function CreditsPage() {
   const list = Object.values(images);
   return (
     <>
-      <PageHero eyebrow="Credits" title="Photo credits" intro="Thank you to the photographers whose work appears on this site." breadcrumb={[{ label: "Photo credits" }]} />
+      <PageHero image={getImage("partners-meeting")} eyebrow="Credits" title="Photo credits" intro="Thank you to the photographers whose work appears on this site." breadcrumb={[{ label: "Photo credits" }]} />
       <section aria-label="Photo credits" className="bg-paper pb-20 sm:pb-28">
         <Container className="max-w-4xl">
           <p className="text-lg">

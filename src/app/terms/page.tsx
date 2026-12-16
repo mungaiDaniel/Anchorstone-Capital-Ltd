@@ -72,7 +72,7 @@ export default function TermsPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Terms & Conditions", path: "/terms" }])} />
-      <LegalPage eyebrow="Legal" title="Terms & Conditions" intro="The ground rules for using this website." sections={sections} />
+      <LegalPage eyebrow="Legal" title="Terms & Conditions" intro="The ground rules for using this website." sections={sections} imageSlot="media-newspaper-2" />
     </>
   );
 }

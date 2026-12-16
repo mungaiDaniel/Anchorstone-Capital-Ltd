@@ -18,6 +18,9 @@ import { Steps } from "@/components/ui/Steps";
 import { Accordion } from "@/components/ui/Accordion";
 import { PageHero } from "@/components/ui/PageHero";
 import { getProductImage } from "@/content/images";
+import { getProductExtras } from "@/content/images";
+import { SitePhoto } from "@/components/ui/SitePhoto";
+import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
 import { CTABand } from "@/components/ui/CTABand";
 import { Reveal } from "@/components/motion/Reveal";
 import { StaggerGroup, StaggerItem } from "@/components/motion/Stagger";
@@ -52,6 +55,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
 export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
   const product = getProduct((await params).slug);
   if (!product) notFound();
+  const extras = getProductExtras(product.slug);
 
   const others = products.filter((p) => p.slug !== product.slug);
   const applyLabel = product.isLoan ? `Apply for ${product.name}` : "Get a quote";
@@ -122,8 +126,24 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         </Container>
       </section>
 
+      {/* 2b. Photos */}
+      {extras.length > 0 && (
+        <section aria-label={`${product.name} in everyday life`} className="bg-paper pb-16 sm:pb-20">
+          <Container>
+            <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
+              {extras.map((img) => (
+                <Reveal key={img.slot} className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lift">
+                  <SitePhoto image={img} sizes="(min-width: 1024px) 560px, (min-width: 640px) 50vw, 100vw" />
+                </Reveal>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
+
       {/* 3. What to expect + start application */}
-      <section aria-labelledby="expect-title" className="bg-tint py-16 sm:py-24">
+      <section aria-labelledby="expect-title" className="relative isolate overflow-hidden bg-tint py-16 sm:py-24">
+        {extras[0] && <SectionBackdrop image={extras[0]} side="right" opacity={0.18} />}
         <Container className="grid items-start gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
           <Reveal>
             <SectionHeading id="expect-title" eyebrow="What to expect" title="Support from first call to final step." />
@@ -175,7 +195,8 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       </section>
 
       {/* 6. How it works */}
-      <section aria-labelledby="how-title" className="bg-tint py-16 sm:py-24">
+      <section aria-labelledby="how-title" className="relative isolate overflow-hidden bg-tint py-16 sm:py-24">
+        {extras[1] && <SectionBackdrop image={extras[1]} side="left" opacity={0.18} />}
         <Container>
           <SectionHeading id="how-title" eyebrow="How it works" title="Four steps, no surprises." align="center" />
           <div className="mt-14">

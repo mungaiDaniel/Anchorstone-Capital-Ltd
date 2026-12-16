@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
 import { Suspense } from "react";
 import { productProcess } from "@/content/site";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -6,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { Steps } from "@/components/ui/Steps";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PageHero } from "@/components/ui/PageHero";
+import { getImage } from "@/content/images";
 import { CTABand } from "@/components/ui/CTABand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ProductsExplorer } from "@/components/products/ProductsExplorer";
@@ -22,13 +24,15 @@ export default function ProductsPage() {
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Products", path: "/products" }])} />
       <PageHero
+        image={getImage("home-expressway")}
         eyebrow="Our Products"
         title="Financial solutions for every goal."
         intro="Credit and protection built around how you earn, study, drive and run your business."
         breadcrumb={[{ label: "Products" }]}
       />
 
-      <section aria-label="All products" className="bg-paper pb-12 sm:pb-16">
+      <section aria-label="All products" className="relative isolate overflow-hidden bg-paper pb-12 sm:pb-16">
+        <SectionBackdrop image={getImage("home-expressway")!} side="right" opacity={0.08} />
         <Container>
           {/* Suspense: the filter reads ?category= on the client. */}
           <Suspense fallback={<div className="h-96" />}>

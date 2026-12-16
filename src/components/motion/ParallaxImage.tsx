@@ -23,7 +23,7 @@ export function ParallaxImage({ className = "", imageClassName = "", alt, ...ima
   const y = useTransform(scrollYProgress, [0, 1], [`-${p}%`, `${p}%`]);
 
   return (
-    <div ref={ref} className={`relative overflow-hidden ${className}`}>
+    <div ref={ref} className={`${/\b(absolute|fixed|sticky)\b/.test(className) ? "" : "relative"} overflow-hidden ${className}`}>
       <m.div style={reduce ? undefined : { y }} className={`absolute ${reduce ? "inset-0" : "-inset-[6%]"}`}>
         <Image {...image} alt={alt} fill className={`object-cover ${imageClassName}`} />
       </m.div>

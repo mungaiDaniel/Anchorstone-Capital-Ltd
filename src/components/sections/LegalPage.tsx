@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { legalDraft } from "@/content/site";
 import { Container } from "@/components/ui/Container";
+import { getImage } from "@/content/images";
 import { PageHero } from "@/components/ui/PageHero";
 
 export interface LegalSection {
@@ -8,10 +9,10 @@ export interface LegalSection {
   body: ReactNode;
 }
 
-export function LegalPage({ eyebrow, title, intro, sections }: { eyebrow: string; title: string; intro: string; sections: LegalSection[] }) {
+export function LegalPage({ eyebrow, title, intro, sections, imageSlot = "media-city" }: { eyebrow: string; title: string; intro: string; sections: LegalSection[]; imageSlot?: string }) {
   return (
     <>
-      <PageHero eyebrow={eyebrow} title={title} intro={intro} breadcrumb={[{ label: title }]} />
+      <PageHero image={getImage(imageSlot)} eyebrow={eyebrow} title={title} intro={intro} breadcrumb={[{ label: title }]} />
       <section aria-label={title} className="bg-paper pb-20 sm:pb-28">
         <Container className="max-w-3xl">
           {!legalDraft.reviewed && (

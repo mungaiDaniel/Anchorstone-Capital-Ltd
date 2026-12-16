@@ -10,7 +10,7 @@ import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { ApplyButton } from "@/components/modal/ApplyButton";
 import { SitePhoto } from "@/components/ui/SitePhoto";
-import type { SiteImage } from "@/content/images";
+import { getImage, type SiteImage } from "@/content/images";
 
 /** Closing navy call-to-action band. Primary action opens the loan modal. */
 export function CTABand({
@@ -18,7 +18,7 @@ export function CTABand({
   title = "Ready to move your plans forward?",
   description,
   secondary = { label: "Talk to us", href: "/contact-us" },
-  image,
+  image = getImage("partners-coffee"),
 }: {
   eyebrow?: string;
   title?: ReactNode;

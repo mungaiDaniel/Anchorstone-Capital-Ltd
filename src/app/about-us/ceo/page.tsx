@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getImage } from "@/content/images";
+import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { MemberShowcase } from "@/components/team/TeamGrid";
 import { ceo, siteConfig } from "@/content/site";
@@ -40,7 +42,8 @@ export default function CeoPage() {
         ]}
       />
       <AboutShell current="/about-us/ceo" eyebrow="Leadership" title="Meet Our CEO" breadcrumbLabel="Meet Our CEO">
-        <section aria-labelledby="ceo-name" className="bg-paper py-16 sm:py-20">
+        <section aria-labelledby="ceo-name" className="relative isolate overflow-hidden bg-paper py-16 sm:py-20">
+        <SectionBackdrop image={getImage("about-meeting-room")!} side="right" opacity={0.1} />
           <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
             <MemberShowcase member={ceo} priority sizes="(min-width: 1024px) 40vw, 100vw" />
             <Reveal delay={0.1}>

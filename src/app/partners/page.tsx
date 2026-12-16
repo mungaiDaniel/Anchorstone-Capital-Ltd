@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
 import { partnerPitch } from "@/content/site";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
@@ -25,7 +26,8 @@ export default function PartnersPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Partners", path: "/partners" }])} />
       <PageHero image={getImage("partners")} eyebrow="Partners" title="Partnering for progress." breadcrumb={[{ label: "Partners" }]} />
 
-      <section aria-labelledby="who-title" className="bg-paper py-16 sm:py-20">
+      <section aria-labelledby="who-title" className="relative isolate overflow-hidden bg-paper py-16 sm:py-20">
+        <SectionBackdrop image={getImage("partners-meeting")!} side="right" opacity={0.1} />
         <Container>
           <SectionHeading id="who-title" eyebrow="Who we work with" title="Organisations that help our clients grow." description={partnerPitch.intro} />
           <StaggerGroup as="ul" className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -44,7 +46,8 @@ export default function PartnersPage() {
 
       <PartnersStrip />
 
-      <section aria-labelledby="become-title" className="bg-tint py-16 sm:py-24">
+      <section aria-labelledby="become-title" className="relative isolate overflow-hidden bg-tint py-16 sm:py-24">
+        <SectionBackdrop image={getImage("about-boardroom")!} side="left" opacity={0.14} />
         <Container className="max-w-3xl">
           <SectionHeading id="become-title" eyebrow="Become a partner" title="Let’s talk." description="Tell us about your organisation and how we could work together." />
           <div className="mt-10">

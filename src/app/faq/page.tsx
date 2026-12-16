@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { SectionBackdrop } from "@/components/ui/SectionBackdrop";
+import { getImage } from "@/content/images";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { faqs, siteConfig } from "@/content/site";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -23,15 +25,17 @@ export default function FaqPage() {
   return (
     <>
       <JsonLd data={[faqLd, breadcrumbJsonLd([{ name: "FAQs", path: "/faq" }])]} />
-      <PageHero eyebrow="Help Centre" title="Frequently Asked Questions" breadcrumb={[{ label: "Media" }, { label: "FAQs" }]} />
+      <PageHero image={getImage("careers-desk")} eyebrow="Help Centre" title="Frequently Asked Questions" breadcrumb={[{ label: "Media" }, { label: "FAQs" }]} />
 
-      <section aria-label="Questions and answers" className="bg-paper pb-16 sm:pb-20">
+      <section aria-label="Questions and answers" className="relative isolate overflow-hidden bg-paper pb-16 sm:pb-20">
+        <SectionBackdrop image={getImage("careers-desk")!} side="right" opacity={0.1} />
         <Container className="max-w-3xl">
           <FaqTabs />
         </Container>
       </section>
 
-      <section aria-labelledby="still-title" className="bg-paper pb-20 sm:pb-28">
+      <section aria-labelledby="still-title" className="relative isolate overflow-hidden bg-paper pb-20 sm:pb-28">
+        <SectionBackdrop image={getImage("how-it-works")!} side="left" opacity={0.1} />
         <Container>
           <div className="on-dark rounded-3xl bg-linear-to-br from-navy to-brand p-8 text-center text-white sm:p-12">
             <SplitHeading id="still-title" text="Still have questions?" className="text-3xl !text-white" />
