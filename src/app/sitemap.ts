@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/careers",
     "/media",
     "/faq",
+    "/downloads",
     "/contact-us",
     "/apply-loan",
     "/privacy",

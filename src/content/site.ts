@@ -750,6 +750,7 @@ export const nav: NavItem[] = [
     children: [
       { label: "Media Centre", href: "/media" },
       { label: "FAQs", href: "/faq" },
+      { label: "Forms & Downloads", href: "/downloads" },
     ],
   },
   { label: "Contact Us", href: "/contact-us" },
